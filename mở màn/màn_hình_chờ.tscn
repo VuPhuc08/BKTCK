@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://b0a33rbn32xfq"]
+[gd_scene load_steps=5 format=3 uid="uid://b0a33rbn32xfq"]
 
 [ext_resource type="Script" uid="uid://dde0jw6krh2th" path="res://Godminton/mở màn/màn_hình_chờ_code.gd" id="1_ju22c"]
 [ext_resource type="PackedScene" uid="uid://bocim1hemik1o" path="res://Godminton/mở màn/bg_màn_hình.tscn" id="2_7vfxw"]
+[ext_resource type="AudioStream" uid="uid://dcxlq0mnu5685" path="res://Godminton/music/comedy-funny-quirky-background-music-425358.mp3" id="3_7vfxw"]
+[ext_resource type="AudioStream" uid="uid://l5hxw3077gfw" path="res://Godminton/music/select-sound-121244.mp3" id="4_ekxr3"]
 
 [node name="màn hình chờ" type="Node2D"]
 script = ExtResource("1_ju22c")
@@ -32,6 +34,14 @@ text = "Quit
 "
 
 [node name="BG màn hình chờ" parent="." instance=ExtResource("2_7vfxw")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_7vfxw")
+volume_db = -25.0
+autoplay = true
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ekxr3")
 
 [connection signal="pressed" from="New Game" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]

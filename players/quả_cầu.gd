@@ -85,7 +85,7 @@ func teleport(delta: float):
 				Global.goal_1 += 1
 
 func note_position() -> bool:
-	if left_node && right_node:
+	if left_node || right_node:
 		var to_left = abs(global_position.x - left_node.global_position.x)
 		var to_right = abs(global_position.x - right_node.global_position.x)
 		return to_left <= zone_note || to_right <= zone_note

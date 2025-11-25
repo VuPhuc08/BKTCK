@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3 uid="uid://dv56viypmpvd5"]
+[gd_scene load_steps=16 format=3 uid="uid://dv56viypmpvd5"]
 
 [ext_resource type="PackedScene" uid="uid://bqvjq2s61vdh6" path="res://Godminton/màn chơi/sân cầu.tscn" id="1_8ih4x"]
 [ext_resource type="Script" uid="uid://bpkevxrrwd1go" path="res://Godminton/màn chơi/control.gd" id="2_o8r2m"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://cm5xvti2k3rpk" path="res://Godminton/power/thanh_nang_luong.png" id="7_rfq2b"]
 [ext_resource type="Texture2D" uid="uid://h6mf7rgx1mc2" path="res://Godminton/power/Viền)33.png" id="9_3vceg"]
 [ext_resource type="PackedScene" uid="uid://b8hpy2xquttl3" path="res://Godminton/Pause_Menu/Pause_Menu.tscn" id="10_atlnh"]
+[ext_resource type="AudioStream" uid="uid://l5hxw3077gfw" path="res://Godminton/music/select-sound-121244.mp3" id="11_hmqtr"]
+[ext_resource type="AudioStream" uid="uid://fvcm0iqc2f7e" path="res://Godminton/music/funny-cartoon-comedy-background-music-395017.mp3" id="11_o8r2m"]
 
 [sub_resource type="GDScript" id="GDScript_o8r2m"]
 script/source = "extends Node2D
@@ -53,13 +55,10 @@ position = Vector2(925, 317)
 [node name="quả cầu" parent="." node_paths=PackedStringArray("left_node", "right_node") instance=ExtResource("5_rhdvm")]
 position = Vector2(376, 320)
 left_node = NodePath("../LeftSpawn")
-right_node = NodePath("../RightSpawn")
+right_node = NodePath("../CanvasLayer/RightSpawn")
 
 [node name="LeftSpawn" type="Node2D" parent="."]
 position = Vector2(376, 320)
-
-[node name="RightSpawn" type="Node2D" parent="."]
-position = Vector2(768, 320)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
@@ -72,6 +71,9 @@ value = 100.0
 fill_mode = 1
 nine_patch_stretch = true
 texture_progress = ExtResource("7_rfq2b")
+
+[node name="RightSpawn" type="Node2D" parent="CanvasLayer"]
+position = Vector2(768, 320)
 
 [node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer"]
 offset_left = 67.0
@@ -115,6 +117,30 @@ script = SubResource("GDScript_atlnh")
 
 [node name="Pause_Menu" parent="CanvasLayer" instance=ExtResource("10_atlnh")]
 process_mode = 2
+offset_left = 226.98438
+offset_top = 318.96875
+offset_right = 226.98438
+offset_bottom = 318.96875
+
+[node name="Panel" parent="CanvasLayer/Pause_Menu" index="0"]
+offset_left = -427.98438
+offset_top = -548.96875
+offset_right = -21.984375
+offset_bottom = -55.96875
+
+[node name="Label" parent="CanvasLayer/Pause_Menu/Panel" index="1"]
+offset_left = -65.984375
+offset_top = 23.03125
+offset_right = 84.015625
+offset_bottom = 92.03125
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="CanvasLayer/Pause_Menu"]
+stream = ExtResource("11_hmqtr")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("11_o8r2m")
+volume_db = -25.0
+autoplay = true
 
 [connection signal="pressed" from="CanvasLayer/Pause_Menu/Panel/VBoxContainer/Resume" to="Control" method="_on_resume_pressed"]
 [connection signal="pressed" from="CanvasLayer/Pause_Menu/Panel/VBoxContainer/Save" to="Control" method="_on_save_pressed"]
