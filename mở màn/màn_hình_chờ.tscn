@@ -1,37 +1,124 @@
-[gd_scene load_steps=5 format=3 uid="uid://b0a33rbn32xfq"]
+[gd_scene load_steps=12 format=3 uid="uid://b0a33rbn32xfq"]
 
 [ext_resource type="Script" uid="uid://dde0jw6krh2th" path="res://Godminton/mở màn/màn_hình_chờ_code.gd" id="1_ju22c"]
+[ext_resource type="FontFile" uid="uid://18qmhwd8m1di" path="res://Godminton/music/sportesia/Sportesia.otf" id="2_3yuot"]
 [ext_resource type="PackedScene" uid="uid://bocim1hemik1o" path="res://Godminton/mở màn/bg_màn_hình.tscn" id="2_7vfxw"]
 [ext_resource type="AudioStream" uid="uid://dcxlq0mnu5685" path="res://Godminton/music/comedy-funny-quirky-background-music-425358.mp3" id="3_7vfxw"]
 [ext_resource type="AudioStream" uid="uid://l5hxw3077gfw" path="res://Godminton/music/select-sound-121244.mp3" id="4_ekxr3"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ekxr3"]
+bg_color = Color(3.418198e-05, 3.9708185, 8.750587e-05, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 9
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kskga"]
+bg_color = Color(5.233765e-07, 0.40878138, 5.46132e-07, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 9
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rbwn"]
+bg_color = Color(3.418198e-05, 3.9708185, 8.750587e-05, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 9
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3yuot"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3yuot"]
+bg_color = Color(0.0002525852, 4.6084356, 0.0001724972, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 9
+shadow_offset = Vector2(0, 3.41)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l542l"]
+bg_color = Color(0, 0.44165826, 3.8244704e-07, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+shadow_size = 9
+shadow_offset = Vector2(0, 3.41)
+
 [node name="màn hình chờ" type="Node2D"]
 script = ExtResource("1_ju22c")
 
-[node name="New Game" type="Button" parent="."]
-anchors_preset = 7
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="BoxContainer" type="BoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
 anchor_left = 0.5
-anchor_top = 1.0
+anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = 395.0
-offset_top = 171.0
-offset_right = 843.0
-offset_bottom = 305.0
+anchor_bottom = 0.5
+offset_left = -195.75
+offset_top = -23.75
+offset_right = 195.75
+offset_bottom = 199.75
 grow_horizontal = 2
-grow_vertical = 0
+grow_vertical = 2
+theme_override_constants/separation = 20
+vertical = true
+
+[node name="New Game" type="Button" parent="Control/BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3yuot")
 theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_ekxr3")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_kskga")
+theme_override_styles/hover = SubResource("StyleBoxFlat_7rbwn")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_3yuot")
 text = "New Game
 "
 
-[node name="quit" type="Button" parent="."]
-offset_left = 396.0
-offset_top = 337.0
-offset_right = 843.0
-offset_bottom = 471.0
+[node name="quit" type="Button" parent="Control/BoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_3yuot")
 theme_override_font_sizes/font_size = 50
+theme_override_styles/normal = SubResource("StyleBoxFlat_3yuot")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_l542l")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3yuot")
 text = "Quit
 "
+
+[node name="Label" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -255.5
+offset_top = 169.0
+offset_right = 255.5
+offset_bottom = 306.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_shadow_color = Color(0, 1, 0.49019608, 1)
+theme_override_constants/shadow_offset_y = 4
+theme_override_fonts/font = ExtResource("2_3yuot")
+theme_override_font_sizes/font_size = 90
+text = "4MinTon"
 
 [node name="BG màn hình chờ" parent="." instance=ExtResource("2_7vfxw")]
 
@@ -43,5 +130,5 @@ autoplay = true
 [node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("4_ekxr3")
 
-[connection signal="pressed" from="New Game" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="Control/BoxContainer/New Game" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="Control/BoxContainer/quit" to="." method="_on_quit_pressed"]
