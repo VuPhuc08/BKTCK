@@ -13,6 +13,7 @@
 4. Язык программирования: GDScript.
 5. Игровой движок: Godot.
 6. Операционная система: Windows.
+7. Ccылка на облако: https://drive.google.com/file/d/1yQmhM-Me03TaqvLV0aVRRP7GJXjYLsCE/view?usp=drive_link
 
 I am a badminton enthusiast so I want to create a game about it to inspire your passion for badminton.
 The game will only have one level with 2 players (PVP).
@@ -29,6 +30,7 @@ The game will only have one level with 2 players (PVP).
 4. Programming language: GDScript.
 5. Game engine: Godot.
 6. Operating system: Windows.
+7. Cloud Link: https://drive.google.com/file/d/1yQmhM-Me03TaqvLV0aVRRP7GJXjYLsCE/view?usp=drive_link
   
 Tôi là một người đam mê cầu lông nên tôi muốn tạo một trò chơi về nó để khơi dậy niềm đam mê cầu lông trong các bạn.
 Trò chơi sẽ chỉ có một màn chơi với 2 người chơi (PVP).
@@ -45,3 +47,4 @@ Trò chơi sẽ chỉ có một màn chơi với 2 người chơi (PVP).
 4. Ngôn ngữ lập trình: GDScript.
 5. Game engine: Godot.
 6. Hệ điều hành: Windows.
+7. Liên kết đám mây: https://drive.google.com/file/d/1yQmhM-Me03TaqvLV0aVRRP7GJXjYLsCE/view?usp=drive_link
